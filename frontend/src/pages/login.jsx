@@ -2,6 +2,7 @@ import { useState } from "react";
 import api from "../api"
 import {useNavigate} from "react-router-dom"
 import {ACCESS_TOKEN, REFRESH_TOKEN} from "../constants"
+import { Header } from "../components/header";
 
 
 
@@ -29,12 +30,14 @@ export function Login(){
     };
 
     return(
+        <>
+        <Header />
         <form onSubmit={ handleSubmit}>
-            <h1>Login</h1>
             <input type='text' value={username} onChange={(e) => setUsername(e.target.value)} placeholder="Username" />
             <input type='text' value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Password" />
             <button type='submit'>Войти</button>
             <a href='/signUp'>Нет аккаунта? Зарегистрироваться</a>
         </form>
+        </>
     )
 }

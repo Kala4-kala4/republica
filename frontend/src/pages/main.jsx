@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react"
 import api from '../api'
 import {Note} from '../components/note'
+import { Header } from "../components/header"
+import '../static/css/style.css'
 
 
 export function MainPage(){
@@ -45,6 +47,7 @@ export function MainPage(){
 
     return(
         <>
+            <Header />
             <h2 >Это главная страница</h2>
             <a href="/login" >Для доступа к функционалу сайта нужно авторизоваться!</a>
             <div>
