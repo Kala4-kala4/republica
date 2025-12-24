@@ -19,6 +19,27 @@
     font-size: 20px;
     font-family: 'Sourse Sans 3', sans-serif;
 }
+
+/* button */
+.btn_green{
+    display: inline-block;
+    height: 60px;
+    padding: 0px 28px;
+    margin: 10px;
+    border: none;
+    border-radius: 12px;
+    text-align: center;
+    background-color: var(--green);
+    color: var(--base-light);
+    font-size: 20px;
+    font-family: 'Sourse Sans 3', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    &:hover {
+        background-color: var(--dark-green);
+    }
+}
 .btn_white{
     display: inline-block;
     height: 60px;
@@ -65,10 +86,19 @@
         }
     }
 }
+
+
 a{
     text-decoration: none;
     color: white;
 }
 body{
     margin: 0;
+}
+
+.h1Style{
+    color: var(--base-dark);
+    font-weight: 500;
+    font-size: 40px;
+    font-family: 'Ubuntu', sans-serif;
 }
