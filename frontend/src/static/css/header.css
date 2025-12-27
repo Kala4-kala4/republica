@@ -1,0 +1,40 @@
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 50px;
+    padding: 20px 48px;
+    z-index: 30000;
+    background-color: var(--dark-green);
+}
+.btn_white.loginHeader{
+    height: 46px;
+    padding: 0px 12px;
+    font-weight: 400;
+    font-size: 16px;
+}
+.header h2 {
+    margin: 0;
+    font-size: 36px;
+    font-weight: 500;
+    color: var(--base-dark);
+    transition: 0.3s;
+    :hover{
+        color: var(--light-grey);
+        transition: 0.3s;
+    }
+}
+.header-logo{
+    text-decoration:none;
+    &:hover{
+        text-decoration: none;
+    }
+}
+.username{
+    font-size: 20px;
+    transition: 0.3s;
+    :hover{
+        color: var(--light-grey);
+        transition: 0.3s;
+    }
+}

@@ -1,0 +1,44 @@
+.loginContainer{
+    text-align: center;
+    justify-content: center;
+    margin-right: auto;
+    margin-left: auto;
+    display: flex;
+    flex-flow: column wrap;
+}
+.loginContainer *{
+    display: block;
+    margin-right: auto;
+    margin-left: auto;
+}
+.loginContainer form input {
+    width: 270px;
+    height: 60px;
+    padding: 10px;
+    border: 2px solid var(--green);
+    border-radius: 12px;
+    font-size: 18px;
+    box-sizing: border-box;
+    font-family: 'Ubuntu', sans-serif;
+    font-weight: 300;
+    margin: 5%;
+    transition: 0.3s;
+
+    &:focus{
+        outline: none;
+    } 
+}
+.loginContainer form button{
+    min-width: 150px;
+    margin: 5%;
+}
+.loginA{
+    padding-bottom: 1px;
+    color: var(--dark-grey);
+    transition: 0.3s;
+    &:hover{
+        text-decoration: none;
+        color: var(--base-dark);
+        transition: 0.3s;
+    }
+}

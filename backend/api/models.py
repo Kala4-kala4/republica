@@ -9,3 +9,24 @@ class Note(models.Model):
 
     def __str__(self):
         return self.title
+
+class Poll(models.Model):
+    title = models.CharField(max_length=80)
+    question = models.CharField(max_length=80)
+    created_at = models.DateTimeField(auto_now_add=True)
+    author = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, related_name='polls')
+    
+    def __str__(self):
+        return f'Title: {self.title} question: {self.question} author: {self.author}'
+
+class Choice(models.Model):
+    poll = models.ForeignKey(Poll, on_delete=models.CASCADE, related_name='choices')
+    text = models.CharField(max_length=200)
+    votes = models.IntegerField(blank=True)
+
+    def __str__(self):
+        return f'Poll: {self.poll.title} text: {self.text} votes: {self.votes}'
+
+
+
+

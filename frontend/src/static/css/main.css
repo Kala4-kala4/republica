@@ -1,0 +1,9 @@
+.loginMainA{
+    padding-bottom: 5px;
+    color: red;
+    transition: 0.3s;
+    &:hover{
+        color: rgb(176, 23, 23);
+        transition: 0.3s;
+    }
+}
