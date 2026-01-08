@@ -22,7 +22,7 @@ class Poll(models.Model):
 class Choice(models.Model):
     poll = models.ForeignKey(Poll, on_delete=models.CASCADE, related_name='choices')
     text = models.CharField(max_length=200)
-    votes = models.IntegerField(blank=True)
+    votes = models.IntegerField(default=0)
 
     def __str__(self):
         return f'Poll: {self.poll.title} text: {self.text} votes: {self.votes}'

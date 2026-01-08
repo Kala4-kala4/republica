@@ -1,14 +1,23 @@
-import React from "react";
+import { all } from "axios";
+import React, { useEffect, useState } from "react";
 
-export function Poll({poll, onDelete}){
+export function Poll({poll, onDelete, choices}){
 
-    const formattedDate = new Date(poll.created_at).toLocaleDateString('en-US')
+    useEffect(()=>{
+        console.log(choices)
+    }, [])
 
     return (
         <div>
             <p>{poll.title}</p>
             <p>{poll.question}</p>
-            <p>{}</p>
+            {choices.map((choice)=>
+            <>
+                <input type='radio' id={choice.id} value={choice.text}/>
+                <label for={choice.id}>{choice.text}</label>
+                <br/>
+            </>
+            )}
             <button onClick={() => onDelete(poll.id)}>Delete</button>
         </div>
     )

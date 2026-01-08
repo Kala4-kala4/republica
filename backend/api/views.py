@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
 from django.contrib.auth.models import User
 from rest_framework import generics
 from .serializers import UserSerializer, NoteSerializer, PollSerializer, ChoiceSerializer
@@ -68,11 +68,9 @@ class ChoiceCreate(generics.ListCreateAPIView):
     permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
-        return Choice.objects
+        return Choice.objects.all()
 
     def perform_create(self, serializer):
-        index = self.kwargs.get('index')
-        if serializer.is_valid():
-            serializer.save(poll= index)
-        else:
-            print(serializer.errors)
+        poll_id = self.request.data.get('poll')
+        poll = get_object_or_404(Poll, id=poll_id)
+        serializer.save(poll= poll)
