@@ -4,8 +4,8 @@
 <body>
   <h1>Имя аккаунта: {{ user_name }}</h1>
   <h1>Почта: {{ user_email }}</h1>
-  <h1>Количество пройденных опросов: {{ vote_count }}</h1>
-  <h1>Количество созданных опросов: {{ poll_count }}</h1>
+  <h1>Количество пройденных голосований: {{ vote_count }}</h1>
+  <h1>Количество созданных голосований: {{ poll_count }}</h1>
   <form method="post" action="{% url 'logout' %}" style="display: inline;">
     {% csrf_token %}
     <button type="submit" style="background: none; border: none; color: blue; text-decoration: underline; cursor: pointer; padding: 0; margin: 0;">
@@ -16,7 +16,7 @@
     {% for poll in Poll %}
       <li><b>{{ poll.title }}</b> — {{ Choise.text }}</li>
     {% empty %}
-      <li>Нет опросов</li>
+      <li>Нет голосований.</li>
     {% endfor %}
   </ul>
 </body>
