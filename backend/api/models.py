@@ -22,11 +22,16 @@ class Poll(models.Model):
 class Choice(models.Model):
     poll = models.ForeignKey(Poll, on_delete=models.CASCADE, related_name='choices')
     text = models.CharField(max_length=200)
-    votes = models.IntegerField(default=0)
 
     def __str__(self):
-        return f'Poll: {self.poll.title} text: {self.text} votes: {self.votes}'
+        return f'Poll: {self.poll.title} text: {self.text}'
 
+class Vote(models.Model):
+    poll = models.ForeignKey(Poll, on_delete=models.CASCADE, related_name='votes')
+    choice = models.ForeignKey(Choice, on_delete=models.CASCADE, related_name='votes')
+    user = models.ForeignKey(User, on_delete=models.CASCADE, null=True, related_name='votes')
 
+    def __str__(self):
+        return f'Poll: {self.poll.title} text: {self.choice.text} user: {self.user.username}'
 
 

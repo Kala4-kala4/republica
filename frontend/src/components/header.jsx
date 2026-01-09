@@ -26,12 +26,11 @@ export function HeaderLogged(){
         if (storedUser) {
             setUserData({ username: storedUser })
         }
-        }
-        console.log(userData)
-        await Performance.all(response)
-        if (userData==null){
+        else{
             window.location.href = '/login'
         }
+        }
+        
     }
 
     useEffect(() => {

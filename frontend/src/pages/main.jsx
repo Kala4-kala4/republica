@@ -11,23 +11,27 @@ export function MainPage(){
 
     const [polls, setPolls] = useState([])
     const [choices, setChoices] = useState([])
+    const [votes, setVotes] = useState([])
+    const [user, setUser] = useState(null)
     const [question, setQuestion] = useState('')
     const [title, setTitle] = useState('')
     const [choiceTexts, setChoiceTexts] = useState(['',])
 
     useEffect(() =>{
-        getPolls()
+        getData()
     }, [])
 
-    const getPolls = () => {
-        api.get('/api/polls/').then((res) => res.data).then((data) => setPolls(data)).catch((err) => console.log(err))
+    const getData = () => {
+        api.get('/api/polls/').then((res) => res.data).then((data) => setPolls(data)).catch((err) => window.location.href = '/login')
         api.get('/api/choices/').then((res) => res.data).then((data) => setChoices(data)).catch((err) => console.log(err))
+        api.get('/api/votes/').then((res) => res.data).then((data) => setVotes(data)).catch((err) => console.log(err))
+        api.get('/api/user/profile/').then((res) => res.data).then((data) => setUser(data)).catch((err) => console.log(err))
     }
     const deletePoll = (id) => {
         api.delete(`/api/polls/delete/${id}`).then((res) =>{
             if (res.status === 204){
-                alert('Poll was deleted')
-                getPolls()
+                console.log('Poll was deleted')
+                getData()
             }
             else{
                 alert('Failed to delete poll')
@@ -56,7 +60,7 @@ export function MainPage(){
                 setQuestion('')
                 setTitle('')
                 document.querySelectorAll('.choicesInput')[0].value=''
-                getPolls()
+                getData()
             }
             else{
                 alert('Failed to create a new poll')
@@ -88,7 +92,7 @@ export function MainPage(){
         tmpArr.push('')
         setChoiceTexts(tmpArr)
         console.log(choiceTexts)
-        getPolls()
+        getData()
     }
     function deleteChoice(e){
         const contain = document.querySelectorAll('.choicesInput')
@@ -107,7 +111,7 @@ export function MainPage(){
             
         setChoiceTexts(tmpArr)
         console.log(choiceTexts)
-        getPolls() 
+        getData() 
     }
 
     return(
@@ -140,7 +144,7 @@ export function MainPage(){
             <div>
                 <h2>Polls</h2>
                 {polls.map((poll) => 
-                    <Poll poll={poll} onDelete={deletePoll} key={poll.id} choices={choices.filter(choice => choice.poll==poll.id)}/>
+                    <Poll poll={poll} onDelete={deletePoll} key={poll.id} choices={choices.filter(choice => choice.poll==poll.id)} votes={votes.filter(vote => vote.poll==poll.id)} user = {user} getData={getData}/>
                 )}
             </div>
         </>
