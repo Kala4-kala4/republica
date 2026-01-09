@@ -74,3 +74,13 @@ class ChoiceCreate(generics.ListCreateAPIView):
         poll_id = self.request.data.get('poll')
         poll = get_object_or_404(Poll, id=poll_id)
         serializer.save(poll= poll)
+    
+class ChoiceVote(generics.CreateAPIView):
+    serializer_class = ChoiceSerializer
+    permission_classes = [IsAuthenticated]
+
+    def perform_create(self, serializer):
+        choice_id = self.request.data.get('id')
+        choice = get_object_or_404(Choice, id=choice_id)
+        choice.votes = F('votes')+1
+        choice.save()
