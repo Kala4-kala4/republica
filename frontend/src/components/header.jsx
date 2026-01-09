@@ -27,6 +27,11 @@ export function HeaderLogged(){
             setUserData({ username: storedUser })
         }
         }
+        console.log(userData)
+        await Performance.all(response)
+        if (userData==null){
+            window.location.href = '/login'
+        }
     }
 
     useEffect(() => {
@@ -45,7 +50,6 @@ export function HeaderLogged(){
                 <div class="username"><a href='/login/'>{userData ? userData.username : "Загрузка..."}</a></div>
             </div>
         </header>
-         
     )
 }
 

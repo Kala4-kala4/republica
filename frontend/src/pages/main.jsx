@@ -10,58 +10,66 @@ import '../static/css/main.css'
 export function MainPage(){
 
     const [polls, setPolls] = useState([])
+    const [choices, setChoices] = useState([])
     const [question, setQuestion] = useState('')
     const [title, setTitle] = useState('')
     const [choiceTexts, setChoiceTexts] = useState(['',])
 
-    useEffect(() =>{
-        setTimeout(getPolls, 3000)
-    })
     useEffect(() =>{
         getPolls()
     }, [])
 
     const getPolls = () => {
         api.get('/api/polls/').then((res) => res.data).then((data) => setPolls(data)).catch((err) => console.log(err))
+        api.get('/api/choices/').then((res) => res.data).then((data) => setChoices(data)).catch((err) => console.log(err))
     }
     const deletePoll = (id) => {
         api.delete(`/api/polls/delete/${id}`).then((res) =>{
             if (res.status === 204){
                 alert('Poll was deleted')
+                getPolls()
             }
             else{
                 alert('Failed to delete poll')
             }
         }).catch((error) => alert(error))
-        getPolls()
     }
-    const createPoll = (e) => {
+    const createPoll = async (e) => {
         e.preventDefault()
-        api.post('api/polls/', {title, question}).then((res) => {
-            if (res.status === 201){
-                alert('New poll was created')
+        try{
+            const resPoll = await api.post('api/polls/', {title, question})
+            if (resPoll.status === 201){
+                console.log('New poll was created')
+                const index = resPoll.data.id
+                const requests = choiceTexts.map((choiceText) => 
+                    api.post(`api/choices/`, {poll: index, text: choiceText}).then((resChoice) => {
+                        if (resChoice.status === 201){
+                            console.log('New choice was created')
+                        }
+                        else{
+                            console.log('Failed to create a new choice')
+                        }
+                    }).catch((errChoice) => alert(errChoice))
+                )
+                await Promise.all(requests)
+                setChoiceTexts(['',])
+                setQuestion('')
+                setTitle('')
+                document.querySelectorAll('.choicesInput')[0].value=''
+                getPolls()
             }
             else{
                 alert('Failed to create a new poll')
             }
-            console.log(res.data.id)
-            const index = res.data.id
-            choiceTexts.map((choiceText) => 
-                api.post(`api/choices/${index}`, {choiceText}).then((resChoice) => {
-                    if (resChoice.status === 201){
-                        alert('New choice was created')
-                    }
-                    else{
-                        alert('Failed to create a new choice')
-                    }
-                }).catch((errChoice) => alert(errChoice))
-            )
-        }).catch((err) => alert(err))
-        getPolls()
+            console.log(resPoll.data.id)
+            
+        } catch(err){
+            alert(err)
+        }
     }
 
     const newChoice = (e) =>{
-        const contain = document.querySelector('.choicesContainer').children
+        const contain = document.querySelectorAll('.choicesInput')
         let index = 0
         for (let i=0; i<contain.length; i++){
             if (contain[i]==e.target){
@@ -72,7 +80,34 @@ export function MainPage(){
         let arr = choiceTexts
         arr[index] = e.target.value
         setChoiceTexts(arr);
-        console.log(index, e.target, choiceTexts)
+        console.log(choiceTexts)
+    }
+
+    function AddChoice(){
+        const tmpArr = choiceTexts
+        tmpArr.push('')
+        setChoiceTexts(tmpArr)
+        console.log(choiceTexts)
+        getPolls()
+    }
+    function deleteChoice(e){
+        const contain = document.querySelectorAll('.choicesInput')
+        let index = 0
+        for (let i=0; i<contain.length; i++){
+            if (contain[i]==e.target.previousElementSibling){
+                index = i
+                break
+            }
+        }
+        const tmpArr = choiceTexts
+        tmpArr.splice(index, 1)
+        for (let i=0; i<contain.length; i++){
+            contain[i].value = choiceTexts[i] 
+        }
+            
+        setChoiceTexts(tmpArr)
+        console.log(choiceTexts)
+        getPolls() 
     }
 
     return(
@@ -91,19 +126,22 @@ export function MainPage(){
                 <br />
                 <label htmlFor='choice'>Choice:</label>
                 <br />
-                <div class="choicesContainer">
+                <div>
                 {choiceTexts.map((choiceText) => 
                     <>
-                        <textarea required onChange={newChoice}/>
+                        <textarea required onChange={newChoice} class="choicesInput" />
+                        <button type='button' onClick={deleteChoice}>Убрать вариант</button>
                     </>
                 )}
                 </div>
-                
+                <button type="button" onClick={AddChoice}>Добавить вариант</button>
                 <button type='submit' >Отправить </button>
             </form>
             <div>
                 <h2>Polls</h2>
-                {polls.map((poll) => <Poll poll={poll} onDelete={deletePoll} key={poll.id} />)}
+                {polls.map((poll) => 
+                    <Poll poll={poll} onDelete={deletePoll} key={poll.id} choices={choices.filter(choice => choice.poll==poll.id)}/>
+                )}
             </div>
         </>
     )
