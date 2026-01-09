@@ -67,4 +67,15 @@
    ```bash
    python manage.py migrate
    ```
-   
+
+
+## Установка Frontend зависимостей
+
+### Предварительные требования
+- **Node.js** версии 18.x или выше
+- **npm** версии 9.x или выше
+
+### Стандартная установка
+```bash
+cd frontend
+npm install
