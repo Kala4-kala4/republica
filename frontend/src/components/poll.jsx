@@ -4,46 +4,36 @@ import '../static/css/poll.css'
 
 export function Poll({poll, onDelete, choices, votes, user, getData}){
 
-    const [flag, setFlag] = useState(1)
-    useEffect(()=>{
-        if (flag<3){
-            checkRadio()
-            setFlag(flag+1)
-        }
-    }, [getData])
+    const [selectedChoice, setSelectedChoice] = useState(null)
 
-    function checkRadio(){
-        if(user){
-            const vote = votes.filter(vote => vote.poll == poll.id && vote.user==user.id)
-            console.log(vote)
+    useEffect(() =>{
+        if (!user || !votes.length) return
+        const myVote = votes.find(vote => vote.poll == poll.id && vote.user == user.id)
+        if (myVote){
+            setSelectedChoice(myVote.choice)
         }
-    }
+    }, [votes, user, poll.id])
 
     const vote = async (e) => {
         e.preventDefault()
-        const oldVotes = votes.filter(vote => vote.user==user.id)
-        const requests = oldVotes.map((oldVote) => 
-            api.delete(`/api/votes/delete/${oldVote.id}`).then((res) =>{
-            if (res.status === 204) console.log('Vote was deleted') 
-            else console.log('Failed to delete vote')
-        }).catch((error) => console.log(error))
-        )
-        await Promise.all(requests)
-        try{
-            const res = await api.post('api/votes/', {poll: e.target.name, choice: e.target.id})
-            if (res.status === 201){
-                console.log('Vote is success')
-                e.target.checked = 1
-                getData()
-            }
-            else{
+         try {
+            const res = await api.post('/api/votes/', {poll: e.target.name,choice: e.target.id})
+            if (res.status !== 201) {
                 console.log('Failed to vote')
+            return
             }
-            console.log(res.data.id)
-            
-        } catch(err){
-            console.log(err)
-        }
+            console.log('Vote is success')
+            const newVoteId = res.data.id
+            const oldVotes = votes.filter(vote => vote.user == user.id && vote.id != newVoteId)
+            const requests = oldVotes.map(oldVote =>
+                api.delete(`/api/votes/delete/${oldVote.id}`)
+            )
+            await Promise.all(requests)
+            console.log('Old votes deleted')
+            setSelectedChoice(e.target.id)
+            getData()
+
+        } catch (err){console.log(err)}
     }
 
     return (
@@ -53,7 +43,7 @@ export function Poll({poll, onDelete, choices, votes, user, getData}){
             {choices.map((choice)=>
             <div class='ChoicePollContainer'>
                 <div>
-                    {user ? votes.find(vote => vote.poll == poll.id && vote.user==user.id) ? votes.find(vote => vote.poll == poll.id && vote.user==user.id).choice==choice.id ? <input type='radio' checked class='radio' name={poll.id} id={choice.id} value={choice.text} onChange={vote}/> : <input type='radio' class='radio' name={poll.id} id={choice.id} value={choice.text} onChange={vote}/> : <input type='radio' class='radio' name={poll.id} id={choice.id} value={choice.text} onChange={vote}/> : <input type='radio' class='radio' name={poll.id} id={choice.id} value={choice.text} onChange={vote}/>}
+                    <input type='radio' class='radio' checked={selectedChoice == choice.id} name={poll.id} id={choice.id} value={choice.text} onChange={vote}/>
                     <label class='textMini' for={choice.id}>{choice.text}</label>
                 </div>
                 <label class='textMini'> {votes.filter(vote => vote.choice==choice.id).length} голосов</label>
