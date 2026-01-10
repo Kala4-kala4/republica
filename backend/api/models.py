@@ -34,4 +34,37 @@ class Vote(models.Model):
     def __str__(self):
         return f'Poll: {self.poll.title} text: {self.choice.text} user: {self.user.username}'
 
+class Comment(models.Model):
+    # Связь с моделью Poll:
+    # один опрос может иметь много комментариев
+    poll = models.ForeignKey(
+        Poll,
+        on_delete=models.CASCADE,      # при удалении опроса удаляются все его комментарии
+        related_name='comments',       # poll.comments.all()
+        verbose_name='Опрос'
+    )
+
+    # Связь с моделью User:
+    # один пользователь может оставить много комментариев
+    author = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,      # при удалении пользователя удаляются его комментарии
+        verbose_name='Автор комментария'
+    )
+
+    # Текст комментария
+    text = models.TextField(
+        verbose_name='Текст комментария'
+    )
+
+    # Дата и время создания комментария
+    # auto_now_add=True — поле заполняется автоматически при создании
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+        verbose_name='Дата создания'
+    )
+
+    def __str__(self):
+        # Краткое текстовое представление комментария
+        return f'Комментарий от {self.author} к опросу "{self.poll}"'
 
