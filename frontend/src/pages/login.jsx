@@ -2,7 +2,7 @@ import { useState } from "react";
 import api from "../api"
 import {useNavigate} from "react-router-dom"
 import {ACCESS_TOKEN, REFRESH_TOKEN} from "../constants"
-import { Header, HeaderNoLogin } from "../components/header";
+import { Header } from "../components/header";
 import '../static/css/login.css'
 
 
@@ -32,7 +32,7 @@ export function Login(){
 
     return(
         <>
-        <HeaderNoLogin />
+        <Header />
         <div class='loginContainer'>
             <h1 class='h1Style login'>Вход</h1>
             <form onSubmit={ handleSubmit}>

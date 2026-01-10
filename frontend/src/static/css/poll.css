@@ -1,0 +1,23 @@
+.PollContainer{
+    display: inline-block;
+    padding: 20px;
+    box-shadow: 2px 2px 10px var(--grey);
+    border-radius: 10px;
+    margin-left: 30px;
+    margin-bottom: 30px;
+    min-width: 300px;
+}
+.btn_green.poll{
+    padding: 10px 10px;
+    height: fit-content;
+    text-align: center;
+    display: inline-block;
+    margin-left: 0;
+    margin-right: auto;
+}
+.ChoicePollContainer{
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: space-between;
+    border-bottom: 1.2px solid var(--grey);
+}

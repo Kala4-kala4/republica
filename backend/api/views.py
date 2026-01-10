@@ -1,9 +1,9 @@
 from django.shortcuts import render, get_object_or_404
 from django.contrib.auth.models import User
 from rest_framework import generics
-from .serializers import UserSerializer, NoteSerializer, PollSerializer, ChoiceSerializer
+from .serializers import UserSerializer, NoteSerializer, PollSerializer, ChoiceSerializer, VoteSerializer
 from rest_framework.permissions import IsAuthenticated, AllowAny
-from .models import Note, Poll, Choice
+from .models import Note, Poll, Choice, Vote
 
 
 class NoteListCreate(generics.ListCreateAPIView):
@@ -74,13 +74,26 @@ class ChoiceCreate(generics.ListCreateAPIView):
         poll_id = self.request.data.get('poll')
         poll = get_object_or_404(Poll, id=poll_id)
         serializer.save(poll= poll)
-    
-class ChoiceVote(generics.CreateAPIView):
-    serializer_class = ChoiceSerializer
+
+class VoteCreate(generics.ListCreateAPIView):
+    serializer_class = VoteSerializer
     permission_classes = [IsAuthenticated]
 
+    def get_queryset(self):
+        return Vote.objects.all()
+
     def perform_create(self, serializer):
-        choice_id = self.request.data.get('id')
+        poll_id = self.request.data.get('poll')
+        poll = get_object_or_404(Poll, id=poll_id)
+        choice_id = self.request.data.get('choice')
         choice = get_object_or_404(Choice, id=choice_id)
-        choice.votes = F('votes')+1
-        choice.save()
+        serializer.save(poll= poll, choice= choice, user=self.request.user)
+
+class VoteDelete(generics.DestroyAPIView):
+    serializer_class = VoteSerializer
+    permission_classes = [IsAuthenticated]
+
+    def get_queryset(self):
+        return Vote.objects
+
+    

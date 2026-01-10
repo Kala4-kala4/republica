@@ -1,6 +1,6 @@
 from django.contrib.auth.models import User
 from rest_framework import serializers
-from .models import Note, Poll, Choice
+from .models import Note, Poll, Choice, Vote
 
 class UserSerializer(serializers.ModelSerializer):
     class Meta:
@@ -27,4 +27,10 @@ class PollSerializer(serializers.ModelSerializer):
 class ChoiceSerializer(serializers.ModelSerializer):
     class Meta:
         model = Choice
-        fields = ["id", "poll", "text", "votes"]
+        fields = ["id", "poll", "text"]
+
+class VoteSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Vote
+        fields = ["id", "poll", "choice", "user"]
+        extra_kwargs = {"user": {"read_only": True}}

@@ -12,7 +12,31 @@
     --dark-grey: #5F5F5F;
 }
 
-
+.h1Style{
+    color: var(--base-dark);
+    font-weight: 500;
+    font-size: 40px;
+    font-family: 'Ubuntu', sans-serif;
+}
+.h2Style{
+    color: var(--base-dark);
+    font-weight: 500;
+    font-size: 32px;
+    font-family: 'Ubuntu', sans-serif;
+}
+.text{
+    color: var(--base-dark);
+    font-weight: 400;
+    font-size: 20px;
+    font-family: 'Sourse Sans 3', sans-serif;
+    line-height: 150%;
+}
+.textMini{
+    color: var(--base-dark);
+    font-weight: 400;
+    font-size: 14px;
+    font-family: 'Sourse Sans 3', sans-serif;
+}
 .btn_text{
     color: var(--base-dark);
     font-weight: 600;
@@ -20,7 +44,8 @@
     font-family: 'Sourse Sans 3', sans-serif;
 }
 
-/* button */
+
+
 .btn_green{
     display: inline-block;
     height: 60px;
