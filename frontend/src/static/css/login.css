@@ -11,6 +11,10 @@
     margin-right: auto;
     margin-left: auto;
 }
+.ChoiceContainer{
+    display: flex;
+    flex-flow: column;
+}
 .loginContainer form input {
     width: 270px;
     height: 60px;

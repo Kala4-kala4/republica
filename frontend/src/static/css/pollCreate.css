@@ -1,0 +1,45 @@
+.MainCreateContainer{
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: space-between;
+    padding: 0px 60px;
+}
+.CreateContainer {
+    border-radius: 15px;
+    padding: 40px;
+    box-shadow: 2px 2px 10px var(--grey);
+    height: min-content;
+}
+.CreateContainer input{
+    width: 330px;
+    height: 50px;
+    padding: 10px;
+    border: 2px solid var(--green);
+    border-radius: 12px;
+    font-size: 18px;
+    box-sizing: border-box;
+    font-family: 'Ubuntu', sans-serif;
+    font-weight: 300;
+    margin: 5px;
+    transition: 0.3s;
+
+    &:focus{
+        outline: none;
+    } 
+}
+.CreateContainer .choicesInput{
+    width: 270px;
+    height: 40px;
+}
+.PollsCreateContainer{
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 2px 2px 10px var(--grey);
+}
+.PollsContainer.create{
+    flex-flow: column;
+    padding-left: 0;
+}
+.btn_green.poll.create{
+    margin-right: 20px;
+}

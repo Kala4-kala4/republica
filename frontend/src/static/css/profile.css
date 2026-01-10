@@ -1,0 +1,15 @@
+.ProfileContainer{
+    width: 90%;
+    padding: 20px;
+    box-shadow: 2px 2px 10px var(--grey);
+    border-radius: 10px;
+    margin-left: 30px;
+    margin-bottom: 30px;
+}
+.profileA{
+    color: var(--dark-green)
+}
+.h2Style.profile{
+    margin-left: 50px;
+    margin-bottom: 0;
+}
