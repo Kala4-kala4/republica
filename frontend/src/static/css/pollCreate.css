@@ -43,3 +43,16 @@
 .btn_green.poll.create{
     margin-right: 20px;
 }
+.TypeContainer *{
+    display: inline-block;
+    margin: 0;
+}
+.TypeContainer input{
+    width: 15px;
+    height: 15px;
+}
+.TypeContainer{
+    height: min-content;
+    justify-content: center;
+    padding: 10px 0px;
+}

@@ -12,6 +12,7 @@ export function PollCreate(){
     const [user, setUser] = useState(null)
     const [question, setQuestion] = useState('')
     const [title, setTitle] = useState('')
+    const [type, setType] = useState(true)
     const [choiceTexts, setChoiceTexts] = useState(['',])
 
     useEffect(() =>{
@@ -27,7 +28,7 @@ export function PollCreate(){
     const createPoll = async (e) => {
         e.preventDefault()
         try{
-            const resPoll = await api.post('api/polls/', {title, question})
+            const resPoll = await api.post('api/polls/', {title: title, question: question, typeIsOne: type})
             if (resPoll.status === 201){
                 console.log('New poll was created')
                 const index = resPoll.data.id
@@ -56,6 +57,10 @@ export function PollCreate(){
         } catch(err){
             alert(err)
         }
+    }
+
+    function ChangeType(e){
+        setType(!e.target.checked)
     }
 
     const newChoice = (e) =>{
@@ -127,7 +132,11 @@ export function PollCreate(){
                 <br />
                 <input type='text' id='question' name='question' required onChange={(e) => setQuestion(e.target.value)} value={question} />
                 <br />
-                <label class='h2Style' htmlFor='choice'>Варианты:</label>
+                <div class='TypeContainer'>
+                    <input type='checkbox' id='type' name='type' onChange={ChangeType}/> 
+                    <label class='text' for='type'>Множественный выбор</label>
+                </div>
+                <label class='h2Style'>Варианты:</label>
                 <br />
                 <div class='ChoiceContainer'>
                 {choiceTexts.map((choiceText) => 
