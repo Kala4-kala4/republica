@@ -6,7 +6,7 @@
 }
 .CreateContainer {
     border-radius: 15px;
-    padding: 40px;
+    padding: 0px 40px 10px 40px;
     box-shadow: 2px 2px 10px var(--grey);
     height: min-content;
 }
@@ -39,12 +39,13 @@
 .PollsContainer.create{
     flex-flow: column;
     padding-left: 0;
+    padding-top: 0;
 }
 .btn_green.poll.create{
     margin-right: 20px;
 }
 .TypeContainer *{
-    display: inline-block;
+    display: inline-block; 
     margin: 0;
 }
 .TypeContainer input{

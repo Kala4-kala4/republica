@@ -6,7 +6,7 @@ import '../static/css/pollCreate.css'
 
 export function PollCreate(){
 
-    const [polls, setPolls] = useState([])
+    const [polls, setPolls] = useState([]) 
     const [choices, setChoices] = useState([])
     const [votes, setVotes] = useState([])
     const [user, setUser] = useState(null)
