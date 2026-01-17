@@ -14,3 +14,25 @@
     padding: 50px;
 
 }
+.container-error{
+    text-align: center;
+    width: 100%;
+}
+.contain-img-error{
+    width: 25%;
+    height: 25%;
+} 
+.back-error{
+    color: #4A9776;
+    padding-bottom: 1px;
+    border-bottom: #4A9776 solid 1.5px;
+    transition: 0.3s;
+    &:hover{
+        text-decoration: none;
+        color: var(--dark-green);
+        transition: 0.3s;
+    }
+}
+.h1Style.error{
+    margin-bottom: 10px;
+}

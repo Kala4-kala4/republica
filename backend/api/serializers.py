@@ -21,7 +21,7 @@ class NoteSerializer(serializers.ModelSerializer):
 class PollSerializer(serializers.ModelSerializer):
     class Meta:
         model = Poll
-        fields = ["id", "title", "question", "created_at", "author"]
+        fields = ["id", "title", "question", 'typeIsOne', "created_at", "author"]
         extra_kwargs = {"author": {"read_only": True}}
 
 class ChoiceSerializer(serializers.ModelSerializer):

@@ -38,7 +38,7 @@ export function Profile(){
             <Header />
             <div class='ProfileContainer'>
                 <h1 class='h1Style'>Имя аккаунта: {user ? user.username : "Загрузка..."}</h1>
-                <h1 class='h1Style'>Количество пройденных голосований: {user ? votes.filter(vote => vote.user == user.id).length : "Загрузка..."}</h1>
+                <h1 class='h1Style'>Количество отданных голосов: {user ? votes.filter(vote => vote.user == user.id).length : "Загрузка..."}</h1>
                 <h1 class='h1Style'>Количество созданных голосований: {user ? polls.filter(poll => poll.author == user.id).length : "Загрузка..."}</h1>
                 <a href='/logout/' class='profileA text'>
                     <img src='/exit.svg' /> Выйти

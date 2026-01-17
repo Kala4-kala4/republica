@@ -1,6 +1,5 @@
 import React from "react"
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom"
-// import ProtectedRoute from "./components/ProtectedRoute"
 
 import { ErrorPage } from "./pages/404"
 import { Login } from "./pages/login"
